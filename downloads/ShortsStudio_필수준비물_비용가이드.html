@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shorts Studio 프로그램별 필수 준비물 · AI 구독 · API 비용 완벽 가이드</title>
+<style>
+:root{
+  --bg:#090d14; --bg2:#0f1622; --card:#131c2b; --line:rgba(255,255,255,.1);
+  --ink:#f1f5f9; --ink2:#94a3b8; --ink3:#64748b;
+  --brand:#3b82f6; --purple:#a855f7; --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+}
+[data-theme="light"]{
+  --bg:#f8fafc; --bg2:#ffffff; --card:#ffffff; --line:#e2e8f0;
+  --ink:#0f172a; --ink2:#475569; --ink3:#64748b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;line-height:1.65;font-size:14.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 28px 72px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px;flex-wrap:wrap}
+.btn{padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--brand)}
+.hero{
+  padding:30px 32px;border-radius:20px;border:1px solid rgba(59,130,246,.35);
+  background:radial-gradient(110% 110% at 100% 0%,rgba(168,85,247,.2),transparent 55%),var(--card);
+  margin-bottom:24px;
+}
+.hero h1{margin:6px 0 8px;font-size:27px;letter-spacing:-.025em}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px}
+.eyebrow{display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);color:#86efac;font-size:11.5px;font-weight:800}
+[data-theme="light"] .eyebrow{color:#15803d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px}
+h2{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.sub{margin:0 0 14px;color:var(--ink2);font-size:13.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--ink2);font-size:12px;font-weight:800}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap}
+.t-free{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.t-paid{background:rgba(245,158,11,.16);color:#fde68a;border:1px solid rgba(245,158,11,.4)}
+.t-req{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.t-opt{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.4)}
+[data-theme="light"] .t-free{color:#15803d}
+[data-theme="light"] .t-paid{color:#b45309}
+[data-theme="light"] .t-req{color:#b91c1c}
+[data-theme="light"] .t-opt{color:#1d4ed8}
+.callout{padding:14px 16px;border-radius:12px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.09);font-size:13px;margin-top:12px}
+code{background:var(--bg2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:12px;color:#93c5fd}
+[data-theme="light"] code{color:#1d4ed8}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff;color:#0f172a;font-size:11.5px}
+  .top-bar{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .card,.hero{border:1px solid #cbd5e1;background:#fff;color:#0f172a;break-inside:avoid}
+  .callout{background:#f8fafc;border-color:#cbd5e1}
+  td,.sub,.hero p{color:#334155}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a class="btn" href="ShortsStudio_사용자메뉴얼.html">← 전체 사용자 매뉴얼로 돌아가기</a>
+    <div style="display:flex;gap:8px">
+      <button class="btn" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">🌓 테마 전환</button>
+      <button class="btn" onclick="window.print()">🖨️ PDF/인쇄</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="eyebrow">2026년 12월 공식 요금 조사 기준 · Shorts Studio v2.7.163</span>
+    <h1>🧩 Shorts Studio 프로그램별 필수 준비물 · AI 구독 · API 비용 가이드</h1>
+    <p>「내가 만들고 싶은 쇼츠 메뉴」를 돌리기 위해 어떤 AI 구독과 API 키가 필요한지, 무료로 어디까지 쓸 수 있는지, 월 실비가 얼마인지 한눈에 정리했습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>1. 3단계 회원별 외부 AI 실비 요약 (프로그램 구독료 별도)</h2>
+    <p class="sub">본인 API 키 연결 원칙이므로, 쓰는 만큼만 각 공식 사이트에서 무료 또는 종량제로 이용합니다.</p>
+    <div class="grid3">
+      <div class="card" style="margin:0;border-color:rgba(34,197,94,.45)">
+        <h3 style="margin:0 0 6px">① 7일 체험 · 입문 코스</h3>
+        <div style="font-size:22px;font-weight:900;color:var(--green);margin-bottom:8px">월 0원 ($0)</div>
+        <p style="margin:0;color:var(--ink2);font-size:13px">Gemini 무료 + YouTube API 무료 + Google Flow 일 50크레딧 무료 + 타입캐스트 테스트 무료.<br><b>※ 수익화 전 테스트·학습용 추천</b></p>
+      </div>
+      <div class="card" style="margin:0;border-color:rgba(59,130,246,.5)">
+        <h3 style="margin:0 0 6px">② 1인 수익화 추천 코스</h3>
+        <div style="font-size:22px;font-weight:900;color:#60a5fa;margin-bottom:8px">월 약 2~5만 원대</div>
+        <p style="margin:0;color:var(--ink2);font-size:13px">타입캐스트 유료 API(상업적 이용, 월 약 $15~) + Gemini 유료 종량($5~) + Flow 무료/Plus($4.99) + YouTube·R2·쿠팡 무료.</p>
+      </div>
+      <div class="card" style="margin:0;border-color:rgba(168,85,247,.5)">
+        <h3 style="margin:0 0 6px">③ 대량 제작 프로 코스</h3>
+        <div style="font-size:22px;font-weight:900;color:#c084fc;margin-bottom:8px">월 약 5~7만 원대</div>
+        <p style="margin:0;color:var(--ink2);font-size:13px">Google AI Pro($19.99, Flow 월 1,000크레딧) + 타입캐스트 유료($15~) + Gemini/OpenAI 종량제.<br><b>※ 여행·K-Food 매일 다량 제작</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 메뉴별 필수 · 선택 준비물 매트릭스</h2>
+    <p class="sub">모든 메뉴를 다 세팅할 필요 없이, <b>내가 쓸 메뉴 줄</b>에 표시된 것만 준비하세요!</p>
+    <table>
+      <thead>
+        <tr><th>메뉴</th><th>Gemini API</th><th>YouTube API</th><th>타입캐스트</th><th>Google Flow</th><th>쿠팡·인포크</th><th>인스타·R2</th><th>OpenAI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>1. 커뮤니티쇼츠</b></td><td><span class="tag t-req">필수</span></td><td><span class="tag t-opt">업로드</span></td><td><span class="tag t-req">필수</span></td><td>—</td><td>—</td><td>—</td><td><span class="tag t-opt">선택</span></td></tr>
+        <tr><td><b>2. 떡상영상찾기</b></td><td><span class="tag t-req">필수</span></td><td><span class="tag t-req">필수</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td><b>3. 여행쇼핑쇼츠</b></td><td><span class="tag t-req">필수</span></td><td><span class="tag t-opt">업로드</span></td><td><span class="tag t-req">필수</span></td><td><span class="tag t-req">필수</span></td><td><span class="tag t-opt">수익링크</span></td><td><span class="tag t-opt">릴스</span></td><td><span class="tag t-opt">썸네일</span></td></tr>
+        <tr><td><b>4. 쿠팡쇼핑쇼츠</b></td><td><span class="tag t-req">필수</span></td><td><span class="tag t-opt">업로드</span></td><td><span class="tag t-req">필수</span></td><td>—</td><td><span class="tag t-req">필수</span></td><td><span class="tag t-opt">릴스</span></td><td><span class="tag t-opt">썸네일</span></td></tr>
+        <tr><td><b>5. K-Food 쇼츠</b></td><td><span class="tag t-req">필수</span></td><td><span class="tag t-opt">업로드</span></td><td>— (ASMR)</td><td><span class="tag t-req">필수</span></td><td>—</td><td><span class="tag t-opt">릴스·클립</span></td><td><span class="tag t-opt">썸네일</span></td></tr>
+        <tr><td><b>6. 채널생성기</b></td><td><span class="tag t-opt">선택</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag t-req">이미지</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. 서비스별 상세 요금 · 무료 한도 · 발급 주소 (2026년 12월 기준)</h2>
+    <table>
+      <thead>
+        <tr><th>서비스</th><th>무료 한도</th><th>유료 요금</th><th>주의사항 &amp; 공식 발급 주소</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Google Gemini API</b></td>
+          <td><span class="tag t-free">$0 무료 티어</span><br>Flash 계열 일일 한도 내 무료 (카드 불필요)</td>
+          <td>선불 $5~ 종량 과금</td>
+          <td>무료 티어는 입력이 구글 학습에 활용될 수 있음(유료 전환 시 제외)<br><code>https://aistudio.google.com/apikey</code></td>
+        </tr>
+        <tr>
+          <td><b>타입캐스트 (Typecast)</b></td>
+          <td><span class="tag t-free">API 월 15,000크레딧 무료</span><br>(1글자=1크레딧, 동시 2건)</td>
+          <td><span class="tag t-paid">API Lite 월 약 $15~</span><br>(상세 결제창 확인 필요)</td>
+          <td>⚠️ <b>무료 플랜은 상업적 이용 불가 &amp; 출처 표기 필수!</b> 수익 채널은 유료 플랜 필수<br><code>https://typecast.ai</code></td>
+        </tr>
+        <tr>
+          <td><b>Google Flow (Veo 3.1)</b></td>
+          <td><span class="tag t-free">매일 50크레딧 무료</span><br>(Veo 3.1 Lite 약 5클립/일)</td>
+          <td>AI Plus $4.99(+200/월)<br>AI Pro $19.99(+1,000/월)</td>
+          <td>K-Food 1편(3장면) 약 24크레딧 소모. 무료 크레딧은 매일 초기화(이월 불가)<br><code>https://labs.google/fx/tools/flow</code></td>
+        </tr>
+        <tr>
+          <td><b>YouTube Data API v3</b></td>
+          <td><span class="tag t-free">완전 무료 ($0)</span><br>조회 10,000단위 · 업로드 100건/일</td>
+          <td>없음 (일일 무료 쿼터)</td>
+          <td>태평양 자정(한국 오후 4~5시) 기준 매일 쿼터 초기화<br><code>https://console.cloud.google.com</code></td>
+        </tr>
+        <tr>
+          <td><b>Cloudflare R2</b></td>
+          <td><span class="tag t-free">영구 무료 ($0)</span><br>월 10GB · 전송량(Egress) 무료</td>
+          <td>초과 시 GB당 $0.015</td>
+          <td>인스타 릴스 임시 영상 호스팅용으로 무료 한도 내 충분<br><code>https://dash.cloudflare.com</code></td>
+        </tr>
+        <tr>
+          <td><b>OpenAI API / ChatGPT</b></td>
+          <td>웹 ChatGPT 무료 체험</td>
+          <td>API 선불 $5~ / Plus $20/월</td>
+          <td>9:16 썸네일·채널 아트·대본 보조용(선택). 세부 단가 결제창 확인 필요<br><code>https://platform.openai.com</code></td>
+        </tr>
+        <tr>
+          <td><b>쿠팡파트너스 · 인포크 · 인스타 · 네이버클립</b></td>
+          <td><span class="tag t-free">가입 · API 무료 ($0)</span></td>
+          <td>없음</td>
+          <td>인스타 Graph API 토큰은 60일마다 갱신 필요 · 수익 링크 게시 시 「광고」 표기 필수</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      📌 <b>안내</b>: 위 요금·무료 한도는 2026년 12월 6일 공식 문서·검색 기준이며 각 플랫폼 정책에 따라 변동될 수 있습니다. 실제 결제 전 공식 결제창을 확인해 주세요.<br>
+      🤝 <b>초기 세팅이 어려우신 분</b>: 당근모임 신청서(<code>https://forms.gle/H3ko7QkTyMB3UBp49</code>)에서 <b>1:1 초기 세팅 지원(별도 10만 원 기준 · 상담 후 조율)</b>을 체크하시면 함께 세팅해 드립니다!
+    </div>
+  </div>
+</div>
+</body>
+</html>
