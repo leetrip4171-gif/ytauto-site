@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shorts Studio 공식 사용자 매뉴얼 — 혼자 세팅 &amp; 메뉴별 완벽 가이드</title>
+<style>
+:root{
+  --bg:#090d14; --bg2:#0f1622; --card:#131c2b; --card2:#182336;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#f1f5f9; --ink2:#94a3b8; --ink3:#64748b;
+  --brand:#3b82f6; --brand2:#60a5fa; --purple:#a855f7; --pink:#ec4899;
+  --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --cyan:#06b6d4;
+  --radius:16px; --shadow:0 12px 36px rgba(0,0,0,.38);
+}
+[data-theme="light"]{
+  --bg:#f8fafc; --bg2:#ffffff; --card:#ffffff; --card2:#f1f5f9;
+  --line:#e2e8f0; --line2:#cbd5e1;
+  --ink:#0f172a; --ink2:#475569; --ink3:#64748b;
+  --shadow:0 8px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+  line-height:1.65; font-size:15px; -webkit-font-smoothing:antialiased;
+}
+.layout{display:grid; grid-template-columns:270px minmax(0,1fr); min-height:100vh}
+.side{
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  background:var(--bg2); border-right:1px solid var(--line);
+  padding:22px 16px; display:flex; flex-direction:column; gap:14px;
+}
+.brand{display:flex; align-items:center; gap:11px; padding:4px 6px}
+.brand-ico{
+  width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+  background:linear-gradient(135deg,#ef4444,#f97316); color:#fff; font-weight:900; font-size:17px;
+  box-shadow:0 6px 18px rgba(239,68,68,.35);
+}
+.brand b{display:block; font-size:15.5px; letter-spacing:-.02em}
+.brand small{color:var(--ink2); font-size:11.5px}
+.search{
+  width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); font-size:13px; outline:none;
+}
+.search:focus{border-color:var(--brand)}
+.nav-sec{font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--ink3); text-transform:uppercase; padding:10px 10px 4px}
+.nav a{
+  display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:9px;
+  color:var(--ink2); text-decoration:none; font-size:13.5px; font-weight:600; transition:.15s;
+}
+.nav a:hover,.nav a.on{background:rgba(59,130,246,.14); color:var(--ink)}
+.nav a .dot{width:7px; height:7px; border-radius:50%; background:var(--brand); flex:none}
+.side-foot{margin-top:auto; padding-top:12px; border-top:1px solid var(--line); display:flex; gap:8px}
+.btn-sm{
+  flex:1; padding:8px 10px; border-radius:9px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer;
+}
+.btn-sm:hover{border-color:var(--brand)}
+.main{padding:36px 44px 80px; max-width:1120px; width:100%; margin:0 auto}
+.hero{
+  position:relative; overflow:hidden; padding:34px 36px; border-radius:22px;
+  background:radial-gradient(120% 120% at 100% 0%, rgba(168,85,247,.22), transparent 55%),
+             radial-gradient(100% 100% at 0% 100%, rgba(59,130,246,.18), transparent 55%), var(--card);
+  border:1px solid var(--line2); box-shadow:var(--shadow); margin-bottom:28px;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:99px;
+  background:rgba(168,85,247,.18); border:1px solid rgba(168,85,247,.45);
+  color:#e9d5ff; font-size:11.5px; font-weight:800; letter-spacing:.04em; margin-bottom:12px;
+}
+[data-theme="light"] .eyebrow{color:#6b21a8}
+.hero h1{margin:0 0 10px; font-size:30px; letter-spacing:-.03em; line-height:1.25}
+.hero p{margin:0 0 20px; color:var(--ink2); font-size:15.5px; max-width:740px}
+.pills{display:flex; flex-wrap:wrap; gap:10px}
+.pill{
+  display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:11px;
+  background:var(--bg2); border:1px solid var(--line); font-size:13px; font-weight:700;
+}
+.pill.p1{border-color:rgba(168,85,247,.5); color:#e9d5ff; background:rgba(147,51,234,.18)}
+.pill.p2{border-color:rgba(34,197,94,.45); color:#86efac; background:rgba(22,163,74,.14)}
+.pill.p3{border-color:rgba(59,130,246,.45); color:#93c5fd; background:rgba(37,99,235,.14)}
+[data-theme="light"] .pill.p1{color:#6b21a8}
+[data-theme="light"] .pill.p2{color:#15803d}
+[data-theme="light"] .pill.p3{color:#1d4ed8}
+
+.tabs{display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap}
+.tab{
+  padding:10px 18px; border-radius:11px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink2); font-size:14px; font-weight:800; cursor:pointer;
+}
+.tab.on{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 16px rgba(59,130,246,.3)}
+
+section{margin-bottom:36px; scroll-margin-top:24px}
+h2{font-size:22px; letter-spacing:-.02em; margin:0 0 8px; display:flex; align-items:center; gap:10px}
+.sec-sub{color:var(--ink2); margin:0 0 18px; font-size:14px}
+.grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow);
+}
+.step-head{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+.step-num{
+  width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--purple)); color:#fff; font-weight:900; font-size:14px; flex:none;
+}
+.card h3{margin:0; font-size:16.5px; letter-spacing:-.015em}
+.card p{margin:6px 0 0; color:var(--ink2); font-size:13.8px}
+.checklist{list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:8px}
+.checklist li{
+  display:flex; align-items:flex-start; gap:9px; padding:9px 12px; border-radius:10px;
+  background:var(--bg2); border:1px solid var(--line); font-size:13.5px;
+}
+.checklist input{margin-top:4px; accent-color:var(--green); width:15px; height:15px}
+.badge{display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:800; vertical-align:middle}
+.b-req{background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid rgba(239,68,68,.4)}
+.b-opt{background:rgba(59,130,246,.16); color:#93c5fd; border:1px solid rgba(59,130,246,.35)}
+.b-pro{background:rgba(168,85,247,.18); color:#e9d5ff; border:1px solid rgba(168,85,247,.4)}
+[data-theme="light"] .b-req{color:#b91c1c}
+[data-theme="light"] .b-opt{color:#1d4ed8}
+[data-theme="light"] .b-pro{color:#6b21a8}
+
+table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px}
+th,td{padding:11px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{color:var(--ink2); font-size:12px; font-weight:800; background:var(--bg2)}
+.callout{
+  padding:15px 18px; border-radius:13px; border:1px solid rgba(245,158,11,.4);
+  background:rgba(245,158,11,.09); font-size:13.5px; margin-top:14px;
+}
+.callout.info{border-color:rgba(59,130,246,.4); background:rgba(59,130,246,.09)}
+.callout.ok{border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.09)}
+.menu-card{display:flex; flex-direction:column; gap:10px}
+.menu-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.menu-tag{font-size:11px; font-weight:800; padding:3px 9px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); color:var(--ink2)}
+.steps-mini{margin:4px 0 0; padding-left:18px; color:var(--ink2); font-size:13.3px}
+.steps-mini li{margin:4px 0}
+code{background:var(--bg2); border:1px solid var(--line); padding:2px 6px; border-radius:6px; font-size:12.5px; color:var(--brand2)}
+
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .side{position:relative; height:auto}
+  .main{padding:22px 18px 60px}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff; color:#0f172a; font-size:12px}
+  .side,.tabs,.btn-sm,.search{display:none !important}
+  .layout{display:block}
+  .main{padding:0; max-width:none}
+  .card,.hero{box-shadow:none; break-inside:avoid; border:1px solid #cbd5e1; background:#fff; color:#0f172a}
+  .pill,.callout{background:#f8fafc; color:#0f172a; border-color:#cbd5e1}
+  .card p,.sec-sub,.steps-mini,td{color:#334155}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-ico">▶</div>
+      <div><b>Shorts Studio</b><small>공식 사용자 매뉴얼 · v2.7</small></div>
+    </div>
+    <input class="search" id="q" placeholder="기능·오류 검색 (예: API, D-day, 쿠팡)">
+    <nav class="nav" id="nav">
+      <div class="nav-sec">PART 0 · 다운로드 · 압축해제 · 실행</div>
+      <a href="#install-download"><span class="dot" style="background:var(--red)"></span>0-1. 다운로드 &amp; 압축 풀기</a>
+      <a href="#install-python"><span class="dot" style="background:var(--amber)"></span>0-2. Python 설치 &amp; 최초 실행</a>
+      <a href="#install-daily"><span class="dot" style="background:var(--green)"></span>0-3. 매일 실행 &amp; 첫 쇼츠 완성</a>
+      <div class="nav-sec">PART 1 · 혼자서 쉽게 세팅하기</div>
+      <a href="#setup-start"><span class="dot"></span>1. 프로그램 실행 &amp; 서버 확인</a>
+      <a href="#setup-trial"><span class="dot" style="background:var(--purple)"></span>2. 1주일 무료 이용권 시작</a>
+      <a href="#setup-api"><span class="dot" style="background:var(--green)"></span>3. 단계별 API 키 발급 (3단계)</a>
+      <a href="#setup-chrome"><span class="dot" style="background:var(--cyan)"></span>4. 전용 크롬 1회 로그인</a>
+      <a href="#setup-trouble"><span class="dot" style="background:var(--amber)"></span>5. 자주 막히는 오류 해결</a>
+      <div class="nav-sec">PART 2 · 메뉴별 완벽 사용법</div>
+      <a href="#menu-topbar"><span class="dot" style="background:var(--pink)"></span>상단 바 (무료체험 · D-day · 시연)</a>
+      <a href="#menu-prod"><span class="dot"></span>제작 메뉴 6종 완벽 가이드</a>
+      <a href="#menu-admin"><span class="dot" style="background:var(--amber)"></span>설정 · 채널생성기 가이드</a>
+      <div class="nav-sec">PART 3 · 이용권 · 요금 · FAQ</div>
+      <a href="#pricing"><span class="dot" style="background:var(--green)"></span>요금 · D-day · 미납/연장 안내</a>
+    </nav>
+    <div class="side-foot">
+      <button class="btn-sm" onclick="toggleTheme()">🌓 테마 전환</button>
+      <button class="btn-sm" onclick="window.print()">🖨️ PDF/인쇄</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="eyebrow">🚀 2026-12-08 당근모임 공식 배포용 · 비개발자 맞춤형</div>
+      <h1>Shorts Studio 사용자 매뉴얼</h1>
+      <p>링크·사진 1개로 대본, AI 영상, 성우 음성, 자막, 검수, 업로드까지 한 번에 끝내는 <b>쇼츠 자동화 워크스페이스</b>의 초간단 셀프 세팅 &amp; 메뉴별 완벽 가이드입니다.</p>
+      <div class="pills">
+        <span class="pill p1">🎁 1주일(7일) 무료 이용권 · 참석자 전원</span>
+        <span class="pill p2">⚡ 본인 API 키 · 제작 편수 제한 없음</span>
+        <span class="pill p3">💳 만족 시 월 10만 원 · D-day 투명 관리</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" onclick="filterPart('all',this)">전체 보기</button>
+      <button class="tab" onclick="filterPart('part0',this)">PART 0 · 다운로드·압축해제·실행</button>
+      <button class="tab" onclick="filterPart('part1',this)">PART 1 · 혼자 세팅하기 (10분 컷)</button>
+      <button class="tab" onclick="filterPart('part2',this)">PART 2 · 메뉴별 사용법 (8개 메뉴)</button>
+      <button class="tab" onclick="filterPart('part3',this)">PART 3 · 이용권 · D-day · FAQ</button>
+    </div>
+
+    <!-- PART 0: 다운로드 · 압축해제 · 최초 설치 & 실행 매뉴얼 -->
+    <div data-part="part0">
+      <section id="install-download">
+        <h2>📦 PART 0. 다운로드 · 압축 해제 · 프로그램 실행 매뉴얼 (Windows · Mac)</h2>
+        <p class="sec-sub">처음 다운받으신 분도 막히지 않고 바로 실행할 수 있도록 <b>다운로드 → 압축 풀기 → Python 준비 → 최초 실행 → 첫 쇼츠 제작</b>까지 순서대로 정리했습니다.</p>
+        <div class="grid2">
+          <div class="card">
+            <div class="step-head"><div class="step-num" style="background:linear-gradient(135deg,#ef4444,#f97316)">0-1</div><h3>프로그램 다운로드</h3></div>
+            <p>공식 포트폴리오 사이트에서 최신 설치 파일(<code>ytauto_v2.7.163.zip</code>)을 내려받습니다.</p>
+            <ul class="checklist">
+              <li><input type="checkbox"><span>브라우저에서 <code>https://seintu.vercel.app/</code> 접속</span></li>
+              <li><input type="checkbox"><span>상단 메뉴 <b>「제작 포트폴리오」 → 「영상 자동화」</b> 클릭</span></li>
+              <li><input type="checkbox"><span>모임에서 안내받은 <b>비밀번호 입력</b> 후 최신 <code>.zip</code> 파일 다운로드</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="step-head"><div class="step-num" style="background:linear-gradient(135deg,#f59e0b,#eab308)">0-2</div><h3>압축 풀기 (가장 중요!)</h3></div>
+            <p><b>압축 파일 안에서 바로 실행하면 오류가 납니다.</b> 반드시 폴더로 완전히 풀어 주세요!</p>
+            <ul class="checklist">
+              <li><input type="checkbox"><span><b>Windows</b>: <code>.zip</code> 파일 우클릭 → <b>「압축 풀기...」</b> → <code>C:\ShortsStudio</code> 또는 바탕화면 폴더에 해제</span></li>
+              <li><input type="checkbox"><span><b>Mac</b>: <code>.zip</code> 파일 더블클릭 → 생성된 폴더를 바탕화면/문서로 이동</span></li>
+              <li><input type="checkbox"><span>압축이 풀린 폴더 안에 <code>시작.bat</code> / <code>시작.command</code> 파일이 보이는지 확인</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="install-python">
+        <div class="grid2">
+          <div class="card">
+            <div class="step-head"><div class="step-num" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">0-3</div><h3>최초 1회 준비 — Python 설치 (Windows 필독!)</h3></div>
+            <p>PC에 Python이 설치되어 있지 않으면 실행 시 자동으로 공식 다운로드 창(<code>python.org/downloads</code>)이 열립니다.</p>
+            <ul class="checklist">
+              <li><input type="checkbox"><span>Python 설치 파일 실행 후 맨 아래 <b>「☑ Add python.exe to PATH」 반드시 체크!</b></span></li>
+              <li><input type="checkbox"><span><b>Install Now</b> 클릭 → 설치 완료 후 <code>Close</code></span></li>
+              <li><input type="checkbox"><span>최초 1회 <b>초기 연결</b>: 윈도우는 <code>초기설정_연결.bat</code>, 맥은 <code>초기설정_연결.command</code> 실행</span></li>
+            </ul>
+            <div class="callout">
+              ⚠️ <b>Windows 파란 경고창(SmartScreen)이 뜰 때</b>: 「Windows의 PC 보호」 창이 나오면 당황하지 말고 <b>「추가 정보」 → 「실행」</b>을 누르시면 정상 실행됩니다. (Mac은 우클릭 → 「열기」)
+            </div>
+          </div>
+          <div class="card" id="install-daily">
+            <div class="step-head"><div class="step-num" style="background:linear-gradient(135deg,#22c55e,#10b981)">0-4</div><h3>본격 실행 &amp; 매일 사용 루틴</h3></div>
+            <p>설치가 끝났다면 이제부터는 매일 <b>시작 파일 1개만 더블클릭</b>하시면 됩니다!</p>
+            <table>
+              <thead><tr><th>OS</th><th>매일 실행할 파일</th><th>실행 후 동작</th></tr></thead>
+              <tbody>
+                <tr><td><b>Windows</b></td><td><code>시작.bat</code> 더블클릭</td><td>콘솔 창 열림 → 브라우저 자동 실행</td></tr>
+                <tr><td><b>Mac</b></td><td><code>시작.command</code> 더블클릭</td><td>터미널 창 열림 → 브라우저 자동 실행</td></tr>
+              </tbody>
+            </table>
+            <div class="callout ok">
+              ✅ <b>주의!</b> 실행 시 열리는 <b>까만 콘솔(터미널) 창은 엔진</b>입니다. 작업하는 동안 닫지 마시고 <b>최소화(—)</b>만 해 두세요! 브라우저 주소창에 <code>http://127.0.0.1:8777/dashboard.html</code>이 열리면 준비 완료!
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PART 1 -->
+    <div data-part="part1">
+      <section id="setup-start">
+        <h2>🛠️ PART 1. 혼자서 10분 만에 쉽게 세팅하기</h2>
+        <p class="sec-sub">어려운 코딩은 전혀 필요 없습니다. 아래 1~4단계만 순서대로 체크하면서 따라 하시면 됩니다!</p>
+        <div class="grid2">
+          <div class="card">
+            <div class="step-head"><div class="step-num">1</div><h3>다운로드 · 프로그램 실행 &amp; 서버 3개 확인</h3></div>
+            <p><b>공식 다운로드</b>: <code>https://seintu.vercel.app/</code> → <b>제작 포트폴리오 → 영상 자동화</b>에서 안내받은 비밀번호를 입력해 다운로드 후, 바탕화면 <b>Shorts Studio 시작 아이콘</b>을 실행하세요.</p>
+            <ul class="checklist">
+              <li><input type="checkbox"><span>오른쪽 상단 배지가 <b>● 서버 3개 정상</b>(초록색)인지 확인</span></li>
+              <li><input type="checkbox"><span>왼쪽 하단에 <code>커뮤니티 · 8777</code> / <code>쇼핑·여행 · 8778</code> / <code>떡상 · 8791</code> 초록 점 3개 확인</span></li>
+            </ul>
+          </div>
+          <div class="card" id="setup-trial">
+            <div class="step-head"><div class="step-num">2</div><h3>🔑 카톡으로 받은 이용권 토큰 입력 · 수정 · 삭제</h3></div>
+            <p>오른쪽 위 <b>「🔑 이용권 토큰 관리」</b> 배지(또는 보라색 <b>「🎁 1주일 무료 이용권」</b> 버튼)를 누르면 토큰 관리 창이 열립니다.</p>
+            <ul class="checklist">
+              <li><input type="checkbox"><span><b>입력 / 수정</b>: 카톡으로 받은 토큰(예: <code>TRIAL7-XXXXXX</code>, <code>PILOT-XXXXXX</code>)을 <b>[📋 붙여넣기]</b> → <b>[✓ 토큰 적용 / 수정]</b> 클릭</span></li>
+              <li><input type="checkbox"><span><b>삭제 / 초기화</b>: 토큰을 바꾸거나 지울 때는 <b>[🗑️ 토큰 삭제]</b> 버튼 클릭</span></li>
+              <li><input type="checkbox"><span>상단 배지에 <b>🔑 무료체험 D-7</b> 또는 <b>🔑 이용권 D-30</b>이 뜨면 완료!</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup-api">
+        <div class="card">
+          <div class="step-head"><div class="step-num">3</div><h3>단계별 API 키 발급 (처음엔 딱 1개만!)</h3></div>
+          <p>처음부터 10개를 다 넣으실 필요 없습니다. <b>1단계(Gemini 키 1개)</b>만 넣어도 바로 대본·분석을 체험할 수 있고, 필요한 메뉴를 쓸 때 2·3단계를 천천히 추가하세요!</p>
+          <table>
+            <thead><tr><th>단계</th><th>API / 서비스</th><th>필수 여부</th><th>어디에 쓰이나요?</th><th>발급 주소</th></tr></thead>
+            <tbody>
+              <tr><td><b>1단계</b><br>(바로 시작)</td><td><b>Google Gemini API</b></td><td><span class="badge b-req">필수</span></td><td>대본 작성, 제목·해시태그, 영상 검수</td><td><code>aistudio.google.com/apikey</code></td></tr>
+              <tr><td><b>2단계</b><br>(영상·음성)</td><td><b>Typecast API</b><br><b>YouTube Data API v3</b></td><td><span class="badge b-opt">권장</span></td><td>AI 성우(문정 등) 음성 생성<br>유튜브 떡상 영상 검색·분석</td><td><code>typecast.ai</code><br><code>console.cloud.google.com</code></td></tr>
+              <tr><td><b>3단계</b><br>(수익화 확장)</td><td><b>쿠팡파트너스 API</b><br><b>OpenAI / 인스타 / R2</b></td><td><span class="badge b-pro">선택</span></td><td>쇼핑·여행 수익 링크 자동 연결<br>썸네일 생성 · 인스타 릴스 자동 업로드</td><td>각 플랫폼 개발자 센터<br>(<code>각종설정화면</code>에 입력)</td></tr>
+            </tbody>
+          </table>
+          <div class="callout info">
+            💡 <b>혼자 세팅이 막막하시다면?</b> 당근모임 현장에서 <b>1:1 초기 세팅 지원(별도 10만 원 기준, 대표님 상담 후 조율)</b>을 신청하시면 모든 키 발급과 채널 연동을 한 번에 세팅해 드립니다!<br>
+            📊 <b>프로그램별 상세 요금·무료 한도·월 예상 실비 비교</b>: 함께 제공되는 <code>ShortsStudio_필수준비물_비용가이드.html / .pdf</code>에서 서비스별 무료 한도(Gemini 무료 · YouTube API 무료 · Flow 일 50크레딧 무료 · R2 월 10GB 무료 · 타입캐스트 API 무료 15,000크레딧[비상업용]/유료 월 약 $15~)와 메뉴별 필수 준비물 표를 한눈에 확인하실 수 있습니다!
+          </div>
+        </div>
+      </section>
+
+      <section id="setup-chrome">
+        <div class="grid2">
+          <div class="card">
+            <div class="step-head"><div class="step-num">4</div><h3>전용 크롬(포트 9223) 처음 한 번 로그인</h3></div>
+            <p>자동 업로드와 영상 생성(Google Flow)을 위해 <code>각종설정화면</code>에서 전용 크롬 창을 열고 사용하는 서비스에 딱 한 번 로그인해 둡니다.</p>
+            <ul class="checklist">
+              <li><input type="checkbox"><span>유튜브 스튜디오 (업로드할 본인 채널)</span></li>
+              <li><input type="checkbox"><span>Google Flow (여행·K-Food 영상 생성 시)</span></li>
+              <li><input type="checkbox"><span>인포크링크 / 네이버 클립 (사용하는 채널만 선택)</span></li>
+            </ul>
+          </div>
+          <div class="card" id="setup-trouble">
+            <div class="step-head"><div class="step-num">5</div><h3>자주 막히는 오류 TOP 4 즉시 해결</h3></div>
+            <table>
+              <thead><tr><th>증상</th><th>10초 해결 방법</th></tr></thead>
+              <tbody>
+                <tr><td>서버가 빨간 점일 때</td><td>바탕화면 시작 아이콘을 다시 실행하세요.</td></tr>
+                <tr><td>로그인 만료 알림</td><td><code>각종설정화면</code> → 전용 크롬에서 해당 사이트 재로그인.</td></tr>
+                <tr><td>🔒 기간 만료 (D-0)</td><td>대표님께 연장 입금 후 <code>이용권 배지</code>를 눌러 새로고침.</td></tr>
+                <tr><td>영상이 안 만들어질 때</td><td>본인 Gemini/Flow 크레딧 잔액과 API 키 오타 확인.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PART 2 -->
+    <div data-part="part2">
+      <section id="menu-topbar">
+        <h2>🧭 PART 2. 메뉴별 완벽 사용 매뉴얼</h2>
+        <p class="sec-sub">Shorts Studio는 왼쪽 사이드바 8개 메뉴와 상단 바 도구 4개로 구성되어 있습니다.</p>
+        <div class="card">
+          <h3>상단 바 핵심 도구 4가지</h3>
+          <div class="grid2" style="margin-top:12px">
+            <div class="callout info" style="margin:0"><b>🎁 1주일 무료 이용권</b><br>누르는 즉시 7일 무료 체험(<code>D-7</code>)을 시작합니다.</div>
+            <div class="callout ok" style="margin:0"><b>● 이용권 D-day 배지</b><br>남은 기간과 상태를 표시합니다. 클릭해 키 변경·만료일 확인 가능.</div>
+            <div class="callout" style="margin:0"><b>🎬 시연 모드</b><br>화면 공유·강의 시 개인 이메일과 관리자 메뉴를 안전하게 가립니다.</div>
+            <div class="callout info" style="margin:0"><b>⌘K 빠른 검색·이동</b><br>단축키 <code>⌘K</code>(윈도우 <code>Ctrl+K</code>)로 원하는 메뉴로 1초 이동.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu-prod">
+        <div class="grid2">
+          <div class="card menu-card">
+            <div class="menu-top"><h3>1. 커뮤니티쇼츠</h3><span class="menu-tag">포트 8777 · 6단계</span></div>
+            <p>실시간 이슈·화제 글을 쇼츠로 자동 변환하는 핵심 파이프라인입니다.</p>
+            <ol class="steps-mini">
+              <li>상단 <b>[다음소재 진행]</b> 클릭 → <code>01 소재 수집</code> 자동 시작</li>
+              <li><code>02 대본</code> → <code>03 영상</code> → <code>04 자동 편집</code> → <code>05 패키징</code> 자동 진행</li>
+              <li>하단 미리보기 영상·썸네일 확인 후 <code>06 업로드</code> 완료</li>
+            </ol>
+          </div>
+
+          <div class="card menu-card">
+            <div class="menu-top"><h3>2. 떡상영상찾기</h3><span class="menu-tag">포트 8791 · AI 분석</span></div>
+            <p>구독자 대비 조회수가 폭발한 영상(떡상 지수)을 찾아 다음 소재를 발굴합니다.</p>
+            <ol class="steps-mini">
+              <li>키워드 입력 또는 내장된 <b>262개 프리셋 채널</b> 선택</li>
+              <li>떡상 지수 높은 영상 클릭 → <b>Gemini AI 주제 분석</b> 실행</li>
+              <li>뽑힌 후킹 아이디어로 바로 쇼츠 제작 연결</li>
+            </ol>
+          </div>
+
+          <div class="card menu-card">
+            <div class="menu-top"><h3>3. 여행쇼핑쇼츠</h3><span class="menu-tag">포트 8778 · #travel</span></div>
+            <p><b>쿠팡트래블</b>과 연계한 국내 숙소 정보·사진을 감성 여행 쇼츠로 자동 제작하고, <b>인포크링크</b> 조합으로 숙소 예약 수익 링크를 자동 연결합니다.</p>
+            <ol class="steps-mini">
+              <li><b>쿠팡트래블 연계</b> 숙소 탭에서 인기 숙소 선택 및 파트너스 링크 준비</li>
+              <li>사진 기반 <b>Flow 1080p 영상</b> + <b>타입캐스트 성우</b> + 자막 자동 합성</li>
+              <li><b>14개 항목 자체 검수(PASS)</b> 확인 후 <b>인포크링크</b> 자동 등록 · 유튜브·인스타 동시 게시</li>
+            </ol>
+          </div>
+
+          <div class="card menu-card">
+            <div class="menu-top"><h3>4. 쿠팡쇼핑쇼츠 &amp; 쿠팡상품소재</h3><span class="menu-tag">포트 8778 · #shop / #best</span></div>
+            <p>인기 상품 영상을 수집해 쿠팡 파트너스 링크·「광고」 표기까지 자동 편집합니다.</p>
+            <ol class="steps-mini">
+              <li><code>쿠팡상품소재(#best)</code>에서 잘 팔리는 상품·영상 후보 선택</li>
+              <li><code>쿠팡쇼핑쇼츠(#shop)</code>에서 6단계 대본·음성·자막·광고 문구 자동 편집</li>
+              <li>권리·저작권 안내 확인 후 업로드 (※ 대가성 문구 필수 유지!)</li>
+            </ol>
+          </div>
+
+          <div class="card menu-card">
+            <div class="menu-top"><h3>5. K-Food 쇼츠</h3><span class="menu-tag">포트 8778 · 9단계 ASMR</span></div>
+            <p>김밥·냉삼·떡볶이 등 인기 음식 캐릭터 요리 ASMR 쇼츠를 9단계로 자동 생성합니다.</p>
+            <ol class="steps-mini">
+              <li>메뉴·스토리보드 선택 (8초×3장면 자동 생성 및 업스케일)</li>
+              <li>진행 바에서 <code>01 소재 분석</code> ~ <code>09 네이버 클립 업로드</code> 실시간 확인</li>
+              <li>유튜브 쇼츠 · 인스타그램 릴스 · 네이버 클립 동시 배포</li>
+            </ol>
+          </div>
+
+          <div class="card menu-card" id="menu-admin">
+            <div class="menu-top"><h3>6. 각종설정화면 &amp; 채널생성기</h3><span class="menu-tag">#settings / channel.html</span></div>
+            <p>내 API 키 관리와 신규 유튜브 채널 개설을 돕는 관리 메뉴입니다.</p>
+            <ol class="steps-mini">
+              <li><b>각종설정화면</b>: 본인 API 키 입력·저장 및 전용 크롬 로그인 관리</li>
+              <li><b>채널생성기</b>: 새 채널명·주제 입력 → 프로필·배너 아트 자동 합성 및 개설 지원</li>
+              <li>⚠️ 화면 공유·강의 시에는 설정 화면을 열지 말고 <code>🎬 시연 모드</code>를 켜세요!</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PART 3 -->
+    <div data-part="part3">
+      <section id="pricing">
+        <h2>💳 PART 3. 이용권 · D-day · 요금 · FAQ</h2>
+        <p class="sec-sub">부담 없는 1주일 무료 체험과 투명한 D-day 관리로 안심하고 쓰실 수 있습니다.</p>
+        <div class="grid3">
+          <div class="card">
+            <h3>🎁 1주일 무료 체험</h3>
+            <p style="font-size:22px;font-weight:900;color:var(--purple);margin:10px 0">0원 (7일)</p>
+            <p>당근모임 참석자 전원 신청 가능.<br>상단 <b>D-7</b> 카운트로 7일간 편수 제한 없이 체험(본인 API 키).</p>
+          </div>
+          <div class="card" style="border-color:rgba(59,130,246,.5)">
+            <h3>🚀 정식 월 구독</h3>
+            <p style="font-size:22px;font-weight:900;color:var(--brand2);margin:10px 0">월 10만 원</p>
+            <p>체험 후 만족하실 때만 결제.<br>본인 API 키 조건으로 <b>제작 편수 제한 없음</b> · 30일 이용권.</p>
+          </div>
+          <div class="card">
+            <h3>🤝 1:1 초기 세팅 (선택)</h3>
+            <p style="font-size:22px;font-weight:900;color:var(--green);margin:10px 0">별도 10만 원</p>
+            <p>API 키 발급·채널 연동이 어려우신 분 대상.<br>대표님 판단·현장 상담에 따라 조율 가능.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>🔒 D-day 만료 및 미납 시 어떻게 되나요?</h3>
+          <table>
+            <thead><tr><th>남은 기간</th><th>화면 표시</th><th>동작 안내</th></tr></thead>
+            <tbody>
+              <tr><td><b>D-7 ~ D-4</b></td><td>초록/보라 배지 (정상)</td><td>모든 쇼츠 제작·업로드 기능 정상 이용</td></tr>
+              <tr><td><b>D-3 ~ D-1</b></td><td>노랑 배지 (<code>⚠️ 연장 필요</code>)</td><td>연장 안내 표시 (만료 전까지 정상 이용 가능)</td></tr>
+              <tr><td><b>D-0 (미납 만료)</b></td><td>빨간 배지 (<code>🔒 기간 만료</code>)</td><td>새 쇼츠 생성 자동 잠금 (기존 완성 영상 조회 유지 · 입금 시 <code>+30일</code> 즉시 개통)</td></tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            ⚖️ <b>저작권 · 광고 표기 안내</b>: 쿠팡파트너스·크리에이터샵 수익 링크가 포함된 영상에는 반드시 대가성(「광고」) 문구를 유지해 주세요. 외부 영상 소스 사용 시 저작권 준수 책임은 게시 채널 운영자에게 있습니다.
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-color:rgba(168,85,247,.5)">
+          <div style="flex:1;min-width:260px">
+            <h3>📱 1주일 무료 체험 · 1:1 초기 세팅 신청하기</h3>
+            <p style="margin-top:8px">당근모임 참석자 누구나 아래 버튼 또는 오른쪽 QR코드로 1분 만에 신청하실 수 있습니다!</p>
+            <p style="margin-top:12px"><a href="https://forms.gle/H3ko7QkTyMB3UBp49" target="_blank" style="display:inline-block;padding:11px 20px;border-radius:10px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;font-weight:800;text-decoration:none">🎁 구글 폼으로 바로 신청하기 ↗</a></p>
+            <p style="margin-top:8px;font-size:12.5px;color:var(--ink3)">단축 주소: <code>https://forms.gle/H3ko7QkTyMB3UBp49</code></p>
+          </div>
+          <div style="background:#fff;padding:12px;border-radius:14px;text-align:center">
+            <img src="ShortsStudio_신청서_QR.png" alt="신청서 QR코드" style="width:150px;height:150px;display:block">
+            <div style="color:#0f172a;font-size:11.5px;font-weight:800;margin-top:6px">카메라로 찍어 바로 신청</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+function toggleTheme(){
+  var r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+}
+function filterPart(p, btn){
+  document.querySelectorAll(".tab").forEach(function(b){ b.classList.remove("on"); });
+  if(btn) btn.classList.add("on");
+  document.querySelectorAll("[data-part]").forEach(function(el){
+    el.style.display = (p === "all" || el.dataset.part === p) ? "" : "none";
+  });
+}
+document.getElementById("q").addEventListener("input", function(e){
+  var v = e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(function(c){
+    c.style.display = (!v || c.innerText.toLowerCase().indexOf(v) >= 0) ? "" : "none";
+  });
+});
+</script>
+</body>
+</html>
