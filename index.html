@@ -643,46 +643,6 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:var(--ink-2);
     var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-30% 0px -60% 0px'});
     Object.keys(map).forEach(function(k){so.observe(document.getElementById(k))});
   }
-
-  /* ── .zip 다운로드 전용 비밀번호 모달 (기능·자료실·무료체험 신청은 오픈) ── */
-  var PW_HASH='7b9677b813495f7d432b208bbf799437cda339dbd11165cfee2bcc4195862888';
-  var UNLOCK_KEY='ytauto-zip-unlocked';
-  var pendingHref='';
-  var st=document.createElement('style');
-  st.textContent='#zipGateBack{position:fixed;inset:0;z-index:9999;background:rgba(3,6,12,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}#zipGateBack.open{display:flex}#zipGateBox{width:100%;max-width:430px;border-radius:20px;padding:24px;background:#111520;border:1px solid rgba(255,255,255,.15);box-shadow:0 24px 60px rgba(0,0,0,.75);color:#f1f5f9}#zipGateBox h3{margin:0 0 8px;font-size:18px;font-weight:800;color:#fff}#zipGateBox p{margin:0 0 14px;font-size:13px;line-height:1.6;color:#94a3b8}#zipGateIn{width:100%;padding:12px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#080b12;color:#fff;font-size:14px;margin-bottom:10px;box-sizing:border-box}#zipGateErr{color:#fca5a5;font-size:12.5px;margin:0 0 10px;display:none}#zipGateBtns{display:flex;gap:8px}';
-  document.head.appendChild(st);
-  var gate=document.createElement('div');
-  gate.id='zipGateBack';
-  gate.innerHTML='<form id="zipGateBox"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3>🔒 프로그램 내려받기 인증</h3><button type="button" id="zipGateX" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#cbd5e1;width:30px;height:30px;border-radius:8px;cursor:pointer">✕</button></div><p>기능 소개와 자료실(매뉴얼·비용가이드)은 누구나 열람할 수 있으며, <b>프로그램 설치 파일(.zip)</b>만 비밀번호로 보호됩니다.</p><input id="zipGateIn" type="password" placeholder="안내받으신 다운로드 비밀번호 입력"><div id="zipGateErr"></div><div id="zipGateBtns"><button type="submit" class="btn btn-primary" style="flex:1;justify-content:center">✓ 인증 후 바로 내려받기</button><a class="btn btn-ghost" href="https://forms.gle/H3ko7QkTyMB3UBp49" target="_blank" rel="noopener">무료 체험 신청</a></div></form>';
-  document.body.appendChild(gate);
-  function closeGate(){gate.classList.remove('open');}
-  gate.addEventListener('click',function(e){if(e.target===gate)closeGate()});
-  document.getElementById('zipGateX').onclick=closeGate;
-  async function sha256Hex(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
-  document.getElementById('zipGateBox').addEventListener('submit',async function(e){
-    e.preventDefault();
-    var v=document.getElementById('zipGateIn').value.trim();
-    var er=document.getElementById('zipGateErr'); er.style.display='none';
-    if((await sha256Hex(v))===PW_HASH){
-      try{sessionStorage.setItem(UNLOCK_KEY,'1')}catch(x){}
-      closeGate();
-      if(pendingHref) location.href=pendingHref;
-    }else{
-      er.textContent='비밀번호가 올바르지 않습니다. 모임 안내 문자를 확인해 주세요.';
-      er.style.display='block';
-    }
-  });
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href$=".zip"]');
-    if(!a) return;
-    try{if(sessionStorage.getItem(UNLOCK_KEY)==='1') return;}catch(x){}
-    e.preventDefault();
-    pendingHref=a.href;
-    document.getElementById('zipGateIn').value='';
-    document.getElementById('zipGateErr').style.display='none';
-    gate.classList.add('open');
-    setTimeout(function(){document.getElementById('zipGateIn').focus()},40);
-  });
 })();
 </script>
 <script src="telemetry.js" defer></script>
