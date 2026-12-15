@@ -356,7 +356,13 @@ let picked = new Set(load("ss_menus", ["community"]));
 let done = new Set(load("ss_done", []));
 
 $("picker").innerHTML = MENUS.map((m, i) => `<label><input type="checkbox" value="${m.id}" ${picked.has(m.id) ? "checked" : ""}><span class="frame" style="--i:${i}"><i class="tick"></i><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[m.id]}</svg><span><b>${m.n}</b><small>계정 ${m.req.length}개</small></span></span></label>`).join("");
-document.querySelectorAll("[data-dl]").forEach(a => a.href = DOWNLOAD);
+const setDownload = url => document.querySelectorAll("[data-dl]").forEach(a => a.href = url);
+setDownload(DOWNLOAD);
+// 파일 이름에 버전이 붙도록 최신 릴리스의 ytauto_vX.Y.Z.zip 으로 바꾼다. 조회에 실패하면 위의 latest 파일을 그대로 쓴다.
+fetch("https://api.github.com/repos/leetrip4171-gif/ytauto-site/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => { const zip = rel?.assets.find(a => /^ytauto_v[\d.]+\.zip$/.test(a.name)); if (zip) setDownload(zip.browser_download_url); })
+  .catch(() => {});
 
 function row(key, why) {
   const it = ITEMS[key], on = done.has(key);
