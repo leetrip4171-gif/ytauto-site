@@ -1,0 +1,419 @@
+<!doctype html>
+<!-- Short Studio 윈도우 사용자가 쓸 메뉴를 고르면 설치·계정 준비 목록을 보여 주는 공개용 안내 화면 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short Studio 설치 준비 안내 (Windows)</title>
+<meta name="description" content="Short Studio를 Windows에서 쓰기 위해 메뉴별로 준비할 설치 프로그램, 계정, API를 안내합니다.">
+<meta property="og:title" content="Short Studio 설치 준비 안내">
+<meta property="og:description" content="쓸 메뉴를 고르면 준비할 것만 보여 드립니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#152258">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23152258'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23a8d5c2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--indigo:#152258;--indigo-deep:#0f1a47;--indigo-soft:#27357a;--porcelain:#f5f7f6;--white:#fff;--celadon:#a8d5c2;--jade:#1d6b58;--jade-weak:#e9f4ef;--ink:#161b2e;--mute:#596074;--line:#dde2e4;--persimmon:#a34712;--bar:68px;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px)}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:var(--sans)}
+a{color:var(--jade);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.top :focus-visible,.hero :focus-visible{outline-color:var(--celadon)}
+code{font:600 .875em var(--sans);background:#e9edee;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+.top{position:sticky;top:0;z-index:10;background:var(--indigo);color:#fff;border-bottom:1px solid transparent;transition:border-color .2s}
+.top.stuck{border-bottom-color:rgba(168,213,194,.25)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:var(--bar)}
+.brand{font:700 19px var(--sans);color:#fff;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a{color:#c3c9e4;text-decoration:none;font-size:14px;padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.top nav a:hover{color:#fff}
+.top nav a[aria-current="true"]{color:var(--celadon);border-bottom-color:var(--celadon)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--celadon);color:var(--indigo-deep);border:0;border-radius:3px;padding:10px 20px;font:700 14px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#c2e4d6}
+.btn.quiet{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:600}
+.btn.quiet:hover{color:var(--ink);border-color:var(--mute)}
+
+.hero{background:linear-gradient(180deg,var(--indigo) 0%,var(--indigo-deep) 100%);color:#fff;padding:72px 0 84px}
+h1{font:700 clamp(32px,4.6vw,54px)/1.32 var(--sans);letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+.lead{margin:0 0 48px;max-width:54ch;color:#c3c9e4;font-size:17px}
+.picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin:0;padding:0;border:0}
+.picker label{cursor:pointer;position:relative}
+.picker input{position:absolute;opacity:0;width:1px;height:1px}
+.frame{aspect-ratio:9/16;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 10px 16px;border:1px solid rgba(195,201,228,.22);border-radius:14px;background:rgba(255,255,255,.035);color:#aab2d6;text-align:center;transition:transform .25s,background-color .25s,border-color .25s,color .25s;animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i) * 60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.frame .tick{align-self:flex-end;width:18px;height:18px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.frame svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.frame b{display:block;font:700 15px/1.45 var(--sans)}
+.frame small{display:block;font-size:12px;opacity:.75;margin-top:4px}
+.picker label:hover .frame{border-color:rgba(168,213,194,.6);color:#e6e9f7}
+.picker input:checked+.frame{transform:translateY(-10px);background:linear-gradient(170deg,var(--indigo-soft),#1b2a66);border-color:var(--celadon);color:#fff;box-shadow:0 24px 40px -18px rgba(3,8,32,.7)}
+.picker input:checked+.frame svg{color:var(--celadon)}
+.picker input:checked+.frame .tick{background:var(--celadon);border-color:var(--celadon)}
+.picker input:checked+.frame .tick::after{content:"";width:4px;height:8px;border:solid var(--indigo-deep);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.picker input:focus-visible+.frame{outline:2px solid var(--celadon);outline-offset:3px}
+
+main section{padding:88px 0 0}
+h2{font:700 30px/1.4 var(--sans);letter-spacing:-.015em;margin:0 0 10px}
+h3{font:700 18px/1.5 var(--sans);margin:0}
+section p{margin:0 0 28px;color:var(--mute);max-width:64ch}
+
+.ready{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}
+.summary{position:sticky;top:calc(var(--bar) + 24px)}
+.summary p{font-size:15px;margin-bottom:22px}
+.meter output{display:block;font:700 20px/1.5 var(--sans);font-variant-numeric:tabular-nums;margin-bottom:12px}
+.track{height:3px;background:var(--line);margin-bottom:28px}
+.fill{height:100%;width:0;background:var(--jade);transition:width .35s}
+.summary .btn{width:100%;margin-bottom:10px}
+.summary .btn.dark{background:var(--indigo);color:#fff}
+.summary .btn.dark:hover{background:var(--indigo-soft)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+#list{background:var(--white);border:1px solid var(--line);border-radius:6px}
+.group{padding:22px 28px 8px;font:700 14px var(--sans);color:var(--indigo)}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:18px;align-items:start;padding:16px 28px;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .2s}
+.row:last-child{border-bottom:0}
+.row:hover{background:#fafbfb}
+.row input{appearance:none;width:22px;height:22px;margin:2px 0 0;border:1.5px solid #aab0bb;border-radius:50%;display:grid;place-content:center;cursor:pointer}
+.row input:checked{background:var(--jade);border-color:var(--jade)}
+.row input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.row strong{display:block;font-size:16px}
+.row small{display:block;color:var(--mute);font-size:14px;line-height:1.65}
+.row a{font-size:14px;font-weight:600;white-space:nowrap}
+.row.done,.row.done:hover{background:var(--jade-weak)}
+.row.done strong{color:var(--jade)}
+.empty{padding:36px 28px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
+
+.steps{list-style:none;margin:0 0 28px;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px}
+.steps li{counter-increment:s;border-top:1px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font:500 34px/1.2 var(--sans);color:var(--jade);margin-bottom:10px}
+
+.scroll{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+thead th{font:700 14px var(--sans);color:var(--indigo);border-bottom:1px solid var(--indigo);white-space:nowrap}
+.matrix th,.matrix td{text-align:center;vertical-align:middle;padding:14px 10px}
+.matrix th:first-child{text-align:left;padding-left:22px;position:sticky;left:0;background:var(--white);white-space:nowrap}
+.matrix tr.on>*{background:var(--jade-weak)}
+.dot,.ring{display:inline-block;width:11px;height:11px;border-radius:50%}
+.dot{background:var(--indigo)}
+.ring{border:1.5px solid var(--indigo)}
+.legend{display:flex;gap:22px;font-size:13px;color:var(--mute);margin:14px 0 16px;align-items:center}
+.legend i{margin-right:7px}
+.accounts td:first-child{font-weight:700;white-space:nowrap}
+
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--indigo)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:22px 4px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--indigo);border-bottom:1.5px solid var(--indigo);transform:rotate(45deg);flex:none;transition:transform .2s}
+details[open]>summary::after{transform:rotate(225deg)}
+summary span{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 24px;margin:0;padding:0 4px 28px;font-size:15px}
+dt{font-weight:700;color:var(--indigo)}
+dd{margin:0;max-width:66ch}
+
+.warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:36px}
+.warn div{border-top:2px solid var(--persimmon);padding-top:16px;color:var(--mute);font-size:15px}
+.warn b{display:block;font:700 17px var(--sans);color:var(--persimmon);margin-bottom:6px}
+
+.end{margin-top:112px;background:var(--indigo-deep);color:#c3c9e4;padding:56px 0}
+.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end b{display:block;font:700 22px var(--sans);color:#fff;margin-bottom:4px}
+.end a.plain{color:var(--celadon)}
+
+@media (max-width:1080px){.top nav{display:none}.top .btn{margin-left:auto}.picker{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  .hero{padding:44px 0 56px}
+  .lead{margin-bottom:32px}
+  .picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .picker input:checked+.frame{transform:translateY(-4px)}
+  .frame{padding:12px 6px}
+  .frame svg{width:36px;height:36px}
+  .frame b{font-size:13px}
+  main section{padding-top:60px}
+  h2{font-size:24px}
+  .ready{grid-template-columns:1fr;gap:20px}
+  .summary{position:static}
+  .row{grid-template-columns:22px minmax(0,1fr);padding:16px 18px;gap:14px}
+  .row a{grid-column:2}
+  .group{padding:20px 18px 6px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:12px}
+  summary span{display:none}
+  summary::after{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{.top,.hero,.btn,.end{display:none}body{background:#fff}main section{padding-top:24px;break-inside:avoid-page}.ready{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#ready">Short Studio</a>
+    <nav aria-label="목차">
+      <a href="#ready">내 준비 목록</a>
+      <a href="#install">설치 순서</a>
+      <a href="#matrix">필요 계정</a>
+      <a href="#accounts">발급 방법</a>
+      <a href="#menus">메뉴별 상세</a>
+      <a href="#order">시작 순서</a>
+      <a href="#care">주의사항</a>
+    </nav>
+    <a class="btn" data-dl>내려받기</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>만들 영상을 고르면,<br>준비할 것이 정리됩니다</h1>
+    <p class="lead">Windows 10, 11 사용자를 위한 Short Studio 설치 안내입니다. 아래 화면에서 쓰려는 메뉴를 모두 골라 주세요.</p>
+    <fieldset class="picker" id="picker" aria-label="사용할 메뉴"></fieldset>
+  </div>
+</div>
+
+<main class="wrap">
+<section id="ready">
+  <div class="ready">
+    <aside class="summary">
+      <h2>내 준비 목록</h2>
+      <p>준비를 마친 항목에 체크하세요. 체크한 내용은 이 브라우저에 저장됩니다.</p>
+      <div class="meter">
+        <output id="count" aria-live="polite"></output>
+        <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+      </div>
+      <a class="btn dark" data-dl>설치 파일 내려받기</a>
+      <button class="btn quiet" type="button" id="reset">체크 모두 지우기</button>
+      <p class="note">ffmpeg(약 90MB)와 영상용 파이썬 꾸러미는 처음 실행할 때 자동으로 설치됩니다.</p>
+    </aside>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>설치 순서</h2>
+  <p>Python과 Google Chrome을 먼저 설치한 뒤 아래 순서를 따라 하세요.</p>
+  <ol class="steps">
+    <li>zip 파일을 <code>C:\ytauto</code> 처럼 <b>한글과 공백이 없는 폴더</b>에 풉니다.</li>
+    <li><code>인스톨.bat</code> 를 더블클릭하고 설치 마법사를 따라 합니다.</li>
+    <li><code>초기설정_연결.bat</code> 로 유튜브 채널 연결과 스튜디오 로그인을 처음 한 번 합니다.</li>
+    <li>평소에는 <code>시작.bat</code> 를 더블클릭합니다. 검은 창을 닫으면 프로그램이 멈춥니다.</li>
+  </ol>
+  <p>설치 마법사는 ChatGPT와 Google Flow 로그인을 안내하지 않습니다. 여행쇼핑쇼츠, K-Food 쇼츠, 신비한 건축사전을 쓰려면 각 화면이나 「각종설정화면」의 로그인 버튼을 눌러 주세요.</p>
+</section>
+
+<section id="matrix">
+  <h2>메뉴별 필요 계정</h2>
+  <p>위에서 고른 메뉴는 색으로 표시됩니다.</p>
+  <div class="scroll"><table class="matrix" id="mx"></table></div>
+  <div class="legend"><span><i class="dot"></i>필수</span><span><i class="ring"></i>선택</span><span>빈칸은 필요 없음</span></div>
+  <p style="margin-top:10px">「채널생성기」, 「사용자현황」, 「상품요약(시험)」은 배포판에 들어 있지 않습니다.</p>
+</section>
+
+<section id="accounts">
+  <h2>계정과 API 준비</h2>
+  <p>요금과 한도는 각 서비스 사정에 따라 바뀔 수 있습니다.</p>
+  <div class="scroll"><table class="accounts">
+    <thead><tr><th>계정</th><th>어디서</th><th>꼭 알아 둘 것</th></tr></thead>
+    <tbody>
+      <tr><td>Gemini API 키</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></td><td><b>결제(카드) 연결이 필수</b>입니다. 무료 키로는 이미지가 만들어지지 않습니다. 「새 프로젝트에서 만들기」를 권장합니다.</td></tr>
+      <tr><td>타입캐스트 API 키</td><td><a href="https://typecast.ai">typecast.ai</a>의 프로필, API 메뉴</td><td>웹 구독과 API 플랜은 별개입니다. API 플랜의 키가 필요합니다.</td></tr>
+      <tr><td>유튜브 채널 연결</td><td><code>초기설정_연결.bat</code></td><td>업로드할 구글 이메일을 배포자에게 먼저 알려 명단에 등록합니다. 「확인하지 않은 앱」 화면에서 계속을 누르고 권한을 모두 체크한 뒤, 뜨는 크롬 창에서 스튜디오에 로그인합니다. <b>7일마다 다시 연결해야 합니다.</b> 업로드 한도(기본 하루 100건)는 모든 사용자가 함께 씁니다.</td></tr>
+      <tr><td>쿠팡 파트너스 API</td><td><a href="https://partners.coupang.com">partners.coupang.com</a></td><td>Access Key와 Secret Key 두 개가 필요합니다. API 키는 <b>최종 승인(누적 판매 15만 원) 뒤에 발급</b>된다는 안내가 많으니 가입 전에 최신 조건을 확인하세요.</td></tr>
+      <tr><td>인포크링크</td><td><a href="https://inpock.co.kr">inpock.co.kr</a></td><td>무료입니다. 가입한 뒤 아이디를 저장하고 로그인하고, 유튜브 「프로필 링크」에 주소를 등록합니다.</td></tr>
+      <tr><td>ChatGPT Plus</td><td><a href="https://chatgpt.com">chatgpt.com</a></td><td>썸네일을 만드는 유료 구독입니다. 프로그램이 띄운 크롬에 처음 한 번 로그인합니다.</td></tr>
+      <tr><td>Google Flow</td><td><a href="https://flow.google.com">flow.google.com</a></td><td>영상 클립을 만듭니다. 무료 계정은 하루 50크레딧이고, 8초 클립 1개에 10크레딧입니다(Veo 3.1 Lite 기준).</td></tr>
+      <tr><td>YouTube Data API 키</td><td><a href="https://console.cloud.google.com">console.cloud.google.com</a></td><td>「YouTube Data API v3」를 사용 설정하고 API 키를 발급받아 떡상영상찾기 화면에 입력합니다.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="menus">
+  <h2>메뉴별 상세</h2>
+  <p>메뉴 이름을 누르면 펼쳐집니다.</p>
+  <details data-m="community"><summary><h3>커뮤니티쇼츠</h3><span>일부공개로 업로드</span></summary><dl>
+    <dt>하는 일</dt><dd>후보 글 10개 중 번호를 고르면 업로드까지 진행합니다.</dd>
+    <dt>업로드 상태</dt><dd>일부공개. 확인한 뒤 직접 공개로 바꿉니다.</dd>
+    <dt>편당 비용</dt><dd>이미지 약 2달러와 타입캐스트 약 300크레딧</dd>
+    <dt>선택 항목</dt><dd>Claude Code는 속보형이나 트렌드 소재를 쓸 때만, 힉스필드는 이미지 생성 방식을 바꿀 때만 필요합니다.</dd>
+  </dl></details>
+  <details data-m="viral"><summary><h3>떡상영상찾기</h3><span>업로드 없음</span></summary><dl>
+    <dt>하는 일</dt><dd>잘 되는 영상을 찾아 소재를 고르는 메뉴입니다.</dd>
+    <dt>설치</dt><dd>영상 다운로드 도구(yt-dlp)는 포함되어 있습니다.</dd>
+    <dt>선택 항목</dt><dd>Gemini 키가 있으면 분석 기능을 쓸 수 있습니다.</dd>
+  </dl></details>
+  <details data-m="travel"><summary><h3>여행쇼핑쇼츠</h3><span>기본값이 공개</span></summary><dl>
+    <dt>입력</dt><dd>쿠팡트래블 숙소 상품 주소</dd>
+    <dt>업로드 상태</dt><dd>기본값이 <b>공개</b>입니다. 처음 시험할 때는 화면에서 확인하세요.</dd>
+    <dt>Flow 크레딧</dt><dd>편당 클립 약 8개(약 80크레딧)라 무료 계정 1개의 하루치로는 부족합니다. 유료 플랜을 권장합니다.</dd>
+    <dt>선택 항목</dt><dd>인스타그램, 네이버 클립 로그인</dd>
+  </dl></details>
+  <details data-m="shop"><summary><h3>쿠팡쇼핑쇼츠</h3><span>화면에서 고른 상태로 업로드</span></summary><dl>
+    <dt>입력</dt><dd>직접 촬영했거나 사용 허락을 받은 영상(mp4, mov)과 쿠팡 상품 주소</dd>
+    <dt>파트너스 고지</dt><dd>유튜브 설명란 둘째 줄에 고지문이 자동으로 들어갑니다(2.7.178부터). 이전 버전으로 올린 영상은 설명란에 직접 추가하세요. 영상 안에는 「광고」 표시가 잠시 나오므로 업로드 뒤 함께 확인하세요.</dd>
+    <dt>선택 항목</dt><dd>ChatGPT Plus는 제품 사진 썸네일 보정에, OpenAI 키는 Gemini 장애 시 대체에 씁니다.</dd>
+  </dl></details>
+  <details data-m="best"><summary><h3>쿠팡상품소재</h3><span>업로드 없음</span></summary><dl>
+    <dt>필수 로그인</dt><dd>테무에 로그인하지 않으면 상품 영상이 보이지 않습니다.</dd>
+    <dt>알아 둘 것</dt><dd>순위 기록이 7일 쌓여야 「지난 1주일」 순위가 완성됩니다.</dd>
+    <dt>저작권</dt><dd>테무 판매자 영상은 저작권이 있을 수 있으니 사용 권한을 확인하세요.</dd>
+  </dl></details>
+  <details data-m="kfood"><summary><h3>K-Food 쇼츠</h3><span>일부공개로 업로드</span></summary><dl>
+    <dt>Flow 크레딧</dt><dd>영상 3개, 약 24크레딧</dd>
+    <dt>ChatGPT 썸네일</dt><dd>선택 기능입니다. 쓰려면 명령 프롬프트에서 <code>python -m pip install playwright</code> 를 실행합니다. 없으면 영상 장면이 썸네일이 됩니다.</dd>
+    <dt>인스타그램</dt><dd>릴스 게시는 계정 토큰과 임시 저장소 설정이 필요한 고급 기능입니다.</dd>
+    <dt>업로드 상태</dt><dd>일부공개</dd>
+  </dl></details>
+  <details data-m="arch"><summary><h3>신비한 건축사전</h3><span>다음 날 오전 9시 공개 예약</span></summary><dl>
+    <dt>유튜브 연결</dt><dd>이 화면의 「유튜브 연결」로 올릴 채널을 따로 허용합니다.</dd>
+    <dt>Flow 크레딧</dt><dd>장면 7개, 약 70크레딧</dd>
+    <dt>선택 항목</dt><dd>페이스북 릴스, 네이버 클립 로그인</dd>
+    <dt>업로드 상태</dt><dd>다음 날 오전 9시 공개 예약</dd>
+  </dl></details>
+</section>
+
+<section id="order">
+  <h2>권장 시작 순서</h2>
+  <p>처음 쓰는 분은 준비가 쉬운 메뉴부터 늘려 가세요.</p>
+  <ol class="steps">
+    <li>Python과 Chrome을 설치하고 <code>시작.bat</code> 를 실행합니다.</li>
+    <li>YouTube Data API 키 하나로 떡상영상찾기를 써 보며 익숙해집니다.</li>
+    <li>Gemini, 타입캐스트, 유튜브 연결을 마치고 커뮤니티쇼츠로 첫 업로드를 합니다.</li>
+    <li>수익형 메뉴는 쿠팡 파트너스 승인 뒤에 추가합니다.</li>
+    <li>ChatGPT Plus와 Flow가 필요한 메뉴는 마지막에 추가합니다.</li>
+  </ol>
+</section>
+
+<section id="care">
+  <h2>주의사항</h2>
+  <p>설치 전에 한 번 읽어 주세요.</p>
+  <div class="warn">
+    <div><b>API 키 보관</b>API 키는 내 PC의 설정 파일에 암호화 없이 저장됩니다. 프로그램 폴더나 <code>_설정백업</code> zip을 남에게 보내지 마세요.</div>
+    <div><b>자동 조작</b>ChatGPT, Flow 등을 프로그램이 대신 조작하는 방식은 각 서비스 약관에 따라 계정이 제한될 수 있습니다.</div>
+    <div><b>맞춤 썸네일</b>유튜브 맞춤 썸네일을 쓰려면 채널 전화번호 인증을 해 두세요.</div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <div><b>Short Studio</b>각 서비스의 요금과 한도는 바뀔 수 있습니다. <a class="plain" href="https://ytauto-site.vercel.app">프로그램 소개 보기</a></div>
+    <a class="btn" data-dl>설치 파일 내려받기</a>
+  </div>
+</footer>
+
+<script>
+const ITEMS = {
+  python:{n:"Python 3.10 이상",d:"설치 첫 화면에서 「Add python.exe to PATH」를 꼭 체크하세요.",u:"https://www.python.org/downloads/"},
+  chrome:{n:"Google Chrome",d:"썸네일 업로드, 사이트 로그인, 자동 조작에 사용합니다.",u:"https://www.google.com/chrome/"},
+  gemini:{n:"Gemini API 키",s:"Gemini",d:"결제(카드) 연결이 필수입니다.",u:"https://aistudio.google.com/apikey"},
+  typecast:{n:"타입캐스트 API 키",s:"타입캐스트",d:"웹 구독과 별개인 API 플랜의 키입니다.",u:"https://typecast.ai"},
+  yt:{n:"유튜브 채널 연결과 스튜디오 로그인",s:"유튜브 연결",d:"배포자에게 구글 이메일 등록을 먼저 요청하세요. 7일마다 다시 연결합니다."},
+  coupang:{n:"쿠팡 파트너스 API 키",s:"쿠팡 파트너스",d:"Access Key와 Secret Key 두 개입니다. 발급 조건을 먼저 확인하세요.",u:"https://partners.coupang.com"},
+  inpock:{n:"인포크링크 계정",s:"인포크",d:"유튜브 「프로필 링크」에 주소를 등록합니다.",u:"https://inpock.co.kr"},
+  chatgpt:{n:"ChatGPT Plus",s:"ChatGPT Plus",d:"썸네일용 유료 구독입니다.",u:"https://chatgpt.com"},
+  flow:{n:"Google Flow 로그인",s:"Flow",d:"영상 클립 생성에 크레딧을 씁니다.",u:"https://flow.google.com"},
+  ytkey:{n:"YouTube Data API 키",s:"YouTube API 키",d:"「YouTube Data API v3」를 켜고 발급받습니다.",u:"https://console.cloud.google.com"},
+  temu:{n:"테무 로그인",s:"테무",d:"로그인해야 상품 영상이 보입니다.",u:"https://www.temu.com/kr"},
+  claude:{n:"Claude Code",s:"Claude Code",d:"속보형, 트렌드 소재를 쓸 때만 필요합니다."},
+  higgs:{n:"힉스필드",s:"힉스필드",d:"이미지 생성 방식을 바꿀 때만 필요합니다."},
+  openai:{n:"OpenAI API 키",s:"OpenAI 키",d:"Gemini 장애 시 대체용입니다."},
+  insta:{n:"인스타그램 연결",s:"인스타그램",d:"릴스에도 올릴 때 필요합니다."},
+  naver:{n:"네이버 클립 로그인",s:"네이버 클립",d:"네이버 클립에도 올릴 때 필요합니다."},
+  face:{n:"페이스북 로그인",s:"페이스북",d:"페이스북 릴스에도 올릴 때 필요합니다."}
+};
+const ICONS = {
+  community:'<path d="M8 12h32v22H22l-9 7v-7H8z"/><path d="M16 20h16M16 26h10"/>',
+  viral:'<path d="M8 38l11-12 8 6 13-18"/><path d="M31 14h9v9"/>',
+  travel:'<path d="M5 37l12-18 8 11 5-6 13 13z"/><circle cx="33" cy="13" r="4"/>',
+  shop:'<path d="M11 17h26l-2 23H13z"/><path d="M18 21v-6a6 6 0 0112 0v6"/>',
+  best:'<path d="M8 16l16-8 16 8v17l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v17"/>',
+  kfood:'<path d="M7 24h34c0 10-8 16-17 16S7 34 7 24z"/><path d="M18 16c-3-3 3-5 0-8M28 16c-3-3 3-5 0-8"/>',
+  arch:'<path d="M8 41V22C8 13 15 7 24 7s16 6 16 15v19"/><path d="M17 41V23c0-4 3-7 7-7s7 3 7 7v18M5 41h38"/>'
+};
+const DOWNLOAD = "https://github.com/leetrip4171-gif/ytauto-site/releases/latest/download/ytauto_latest.zip";
+const MENUS = [
+  {id:"community",n:"커뮤니티쇼츠",req:["gemini","typecast","yt"],opt:["claude","higgs"]},
+  {id:"viral",n:"떡상영상찾기",req:["ytkey"],opt:["gemini"]},
+  {id:"travel",n:"여행쇼핑쇼츠",req:["gemini","typecast","yt","coupang","inpock","chatgpt","flow"],opt:["insta","naver"]},
+  {id:"shop",n:"쿠팡쇼핑쇼츠",req:["gemini","typecast","yt","coupang","inpock"],opt:["chatgpt","openai"]},
+  {id:"best",n:"쿠팡상품소재",req:["coupang","gemini","temu"],opt:[]},
+  {id:"kfood",n:"K-Food 쇼츠",req:["gemini","yt","flow"],opt:["chatgpt","insta"]},
+  {id:"arch",n:"신비한 건축사전",req:["gemini","typecast","yt","chatgpt","flow"],opt:["face","naver"]}
+];
+const COLS = ["gemini","typecast","yt","coupang","inpock","chatgpt","flow"];
+
+const $ = id => document.getElementById(id);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let picked = new Set(load("ss_menus", ["community"]));
+let done = new Set(load("ss_done", []));
+
+$("picker").innerHTML = MENUS.map((m, i) => `<label><input type="checkbox" value="${m.id}" ${picked.has(m.id) ? "checked" : ""}><span class="frame" style="--i:${i}"><i class="tick"></i><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[m.id]}</svg><span><b>${m.n}</b><small>계정 ${m.req.length}개</small></span></span></label>`).join("");
+document.querySelectorAll("[data-dl]").forEach(a => a.href = DOWNLOAD);
+
+function row(key, why) {
+  const it = ITEMS[key], on = done.has(key);
+  return `<label class="row${on ? " done" : ""}"><input type="checkbox" data-k="${key}" ${on ? "checked" : ""}>
+    <span><strong>${it.n}</strong><small>${it.d}${why ? `<br>쓰는 메뉴: ${why}` : ""}</small></span>
+    ${it.u ? `<a href="${it.u}" target="_blank" rel="noopener">사이트 열기</a>` : ""}</label>`;
+}
+
+function render() {
+  const sel = MENUS.filter(m => picked.has(m.id));
+  const users = (key, kind) => sel.filter(m => m[kind].includes(key)).map(m => m.n).join(", ");
+  const keys = Object.keys(ITEMS);
+  const req = keys.filter(k => users(k, "req"));
+  const opt = keys.filter(k => !req.includes(k) && users(k, "opt"));
+  const must = ["python", "chrome", ...req];
+  const n = must.filter(k => done.has(k)).length;
+
+  $("count").textContent = `필수 ${must.length}개 중 ${n}개 준비`;
+  $("fill").style.width = `${n / must.length * 100}%`;
+  $("list").innerHTML =
+    `<div class="group">모든 메뉴 공통</div>` + row("python") + row("chrome") +
+    (sel.length
+      ? `<div class="group">필수</div>` + req.map(k => row(k, users(k, "req"))).join("") +
+        (opt.length ? `<div class="group">선택 (없어도 시작할 수 있습니다)</div>` + opt.map(k => row(k, users(k, "opt"))).join("") : "")
+      : `<div class="empty">위에서 메뉴를 하나 이상 고르면 필요한 계정이 여기에 나옵니다.</div>`);
+
+  $("mx").innerHTML =
+    `<thead><tr><th scope="col">메뉴</th>${COLS.map(c => `<th scope="col">${ITEMS[c].s}</th>`).join("")}<th scope="col">그 밖</th></tr></thead><tbody>` +
+    MENUS.map(m => {
+      const cell = c => m.req.includes(c) ? `<i class="dot" role="img" aria-label="필수"></i>` : m.opt.includes(c) ? `<i class="ring" role="img" aria-label="선택"></i>` : "";
+      const etc = [...m.req.filter(k => !COLS.includes(k)).map(k => ITEMS[k].s), ...m.opt.filter(k => !COLS.includes(k)).map(k => `${ITEMS[k].s}(선택)`)].join(", ");
+      return `<tr class="${picked.has(m.id) ? "on" : ""}"><th scope="row">${m.n}</th>${COLS.map(c => `<td>${cell(c)}</td>`).join("")}<td>${etc}</td></tr>`;
+    }).join("") + `</tbody>`;
+}
+
+$("picker").addEventListener("change", e => {
+  e.target.checked ? picked.add(e.target.value) : picked.delete(e.target.value);
+  save("ss_menus", [...picked]); render();
+});
+$("list").addEventListener("change", e => {
+  const k = e.target.dataset.k;
+  e.target.checked ? done.add(k) : done.delete(k);
+  save("ss_done", [...done]); render();
+  $("list").querySelector(`[data-k="${k}"]`).focus({preventScroll: true});
+});
+$("reset").addEventListener("click", () => { done.clear(); save("ss_done", []); render(); });
+
+const links = [...document.querySelectorAll("nav a")];
+const spy = () => {
+  let cur = links[0];
+  for (const a of links) if (document.querySelector(a.hash).getBoundingClientRect().top < 160) cur = a;
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) cur = links[links.length - 1];
+  links.forEach(a => a.setAttribute("aria-current", a === cur));
+  $("top").classList.toggle("stuck", scrollY > 8);
+};
+addEventListener("scroll", spy, {passive: true});
+render(); spy();
+</script>
+</body>
+</html>
