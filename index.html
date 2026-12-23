@@ -275,7 +275,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:var(--ink-2);
         <a class="btn btn-ghost" href="#docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 18.5V5.5"/><path d="M8 7h8M8 11h6"/></svg>매뉴얼 · 자료실</a>
         <a class="btn btn-ghost" href="https://forms.gle/H3ko7QkTyMB3UBp49" target="_blank" rel="noopener">🎁 프로그램 사용 신청</a>
       </div>
-      <p class="meta hero-meta">최신판 v2.7.191 · 압축 풀고 더블클릭 · 1주일 무료 체험(본인키 무제한) · 만족 시 월 10만 원</p>
+      <p class="meta hero-meta">최신판 v2.7.191 · 압축 풀고 더블클릭 · 1주일 무료 체험(본인키 무제한) · 만족 시 월 10만 원 (당근 모임 회원 월 5만 원)</p>
 
       <div class="stats" role="list">
         <div class="stat" role="listitem"><b>6종</b><span>자동화 제작 · 분석 메뉴</span></div>
@@ -471,16 +471,13 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:var(--ink-2);
       <thead><tr><th>항목</th><th>필요</th><th>어디서 받나</th></tr></thead>
       <tbody>
         <tr><td>파이썬 3.10 이상</td><td class="req">필수</td><td><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> — 윈도우는 설치 첫 화면에서 <b>Add python.exe to PATH</b> 체크</td></tr>
-        <tr><td>Gemini API 키</td><td class="req">필수</td><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> — 영상 분석·대본·제품 매칭·이미지에 씁니다 (무료 한도 있음)</td></tr>
-        <tr><td>Claude Code + 클로드 구독</td><td class="req">필수</td><td><b>내 컴퓨터의 Claude Code</b> 가 글을 씁니다. 쇼핑쇼츠는 제목·설명·썸네일 문구와 모델샷 검수에, 커뮤니티형은 소재 고르기·사실 확인·대본 쓰기에 씁니다.<br>
-          <b class="hl">설치는 명령 한 줄입니다</b> — 윈도우는 파워셸에서 <code>irm https://claude.ai/install.ps1 | iex</code>, 맥은 터미널에서 <code>curl -fsSL https://claude.ai/install.sh | bash</code>. 끝나면 창을 닫고 새로 열어 <code>claude</code> 를 한 번 실행해 로그인하세요 (<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">설치 안내</a>).<br>
-          <b class="hl">클로드 Pro·Max 구독이 필요합니다</b> — 무료 플랜으로는 안 됩니다. 구독 대신 <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> 의 본인 API 키(쓴 만큼 과금)를 써도 됩니다. <b>둘을 동시에 두면 충돌합니다</b> — 한쪽만 남기세요<br>
-          <span class="meta">클로드 데스크톱 앱(claude.ai/download)을 깔아도 <code>claude</code> 명령은 생기지 않습니다. 위 설치 명령을 쓰세요.</span></td></tr>
+        <tr><td>제미나이(Gemini) API 키 · 유료 결제</td><td class="req">필수</td><td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> — 영상 분석·대본·제품 매칭·이미지에 씁니다. 이미지까지 만들려면 <b class="hl">API 결제(카드) 연결</b>이 필요하고, 쓴 만큼 과금됩니다. 제미나이 앱 월 구독과는 별개입니다</td></tr>
+        <tr><td>Claude Code</td><td class="opt">선택</td><td>없어도 됩니다. 글은 제미나이가 씁니다. 커뮤니티쇼츠에서 속보형·트렌드 소재를 만들 때만 필요합니다 (<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">설치 안내</a>)</td></tr>
         <tr><td>유튜브 채널</td><td class="req">필수</td><td>구글 계정으로 한 번 「허용」. 그 전에 <b class="hl">본인의 구글 클라우드에서 OAuth 앱을 만들어</b> <code>youtube_client_secret.json</code> 파일을 <code>config</code> 폴더에 넣어야 합니다 (만드는 방법은 매뉴얼)</td></tr>
         <tr><td>쿠팡파트너스 키</td><td class="req">쇼핑쇼츠</td><td><a href="https://partners.coupang.com" target="_blank" rel="noopener">partners.coupang.com</a> → 링크 생성 → API 키 발급 (Access · Secret 두 개)</td></tr>
         <tr><td>Meta 계정</td><td class="opt">인스타·스레드</td><td>인스타그램을 <b>프로 계정</b>으로 바꾸고, Meta 개발자 콘솔에서 앱을 만들어 사용자 ID와 장기 토큰(60일)을 발급받습니다. 스레드도 따로 한 번 더</td></tr>
         <tr><td>Cloudflare R2</td><td class="opt">인스타·스레드</td><td>인스타·스레드는 <b>공개 영상 주소</b>를 받아 가는 방식이라, 잠깐 올려 둘 자리가 필요합니다. 무료 한도 안에서 씁니다</td></tr>
-        <tr><td>타입캐스트 키</td><td class="req">필수</td><td><a href="https://typecast.ai" target="_blank" rel="noopener">typecast.ai</a> — 내레이션(문정)을 만듭니다. 이 키가 없으면 음성 단계에서 멈춥니다</td></tr>
+        <tr><td>타입캐스트 API 키 · 유료 구독</td><td class="req">필수</td><td><a href="https://typecast.ai" target="_blank" rel="noopener">typecast.ai</a> — 내레이션(문정)을 만듭니다. 이 키가 없으면 음성 단계에서 멈춥니다. 웹 구독이 아니라 <b class="hl">API 플랜</b>을 구독하세요</td></tr>
         <tr><td>ffmpeg</td><td class="opt">자동</td><td>윈도우는 처음 실행 때 자동으로 내려받습니다(약 90MB). 맥은 터미널에서 <code>brew install ffmpeg</code></td></tr>
       </tbody>
     </table>
@@ -488,11 +485,11 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:var(--ink-2);
     <div class="grid2" style="margin-top:20px">
       <div class="card">
         <h3>최소 비용형 <span class="chip">테스트·소량</span></h3>
-        <p>유튜브·쿠팡파트너스는 무료입니다. Gemini는 무료 한도 안에서, 음성은 Gemini 음성을 쓰면 추가 비용이 거의 들지 않습니다.</p>
+        <p>유튜브·쿠팡파트너스는 무료입니다. 제미나이와 타입캐스트는 무료 한도로 먼저 시험해 볼 수 있습니다. 이미지 생성과 수익 채널 운영에는 유료가 필요합니다.</p>
       </div>
       <div class="card">
-        <h3>실전 제작형 <span class="chip">1주일 무료 → 월 10만 원</span></h3>
-        <p>참석자 전원 1주일 무료 체험 토큰(본인 API 키 편수 무제한)을 먼저 써 보시고, 만족하실 때만 월 10만 원으로 연장하실 수 있습니다. API 사용료는 각자 계정으로 실비 과금됩니다.</p>
+        <h3>실전 제작형 <span class="chip">1주일 무료 → 월 10만 원 (당근 회원 5만 원)</span></h3>
+        <p>참석자 전원 1주일 무료 체험 토큰(본인 API 키 편수 무제한)을 먼저 써 보시고, 만족하실 때만 월 10만 원으로 연장하실 수 있습니다. <b>당근 모임 회원은 월 5만 원입니다.</b> 제미나이와 타입캐스트 요금은 각자 계정에서 따로 냅니다.</p>
       </div>
     </div>
   </section>
@@ -590,7 +587,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:var(--ink-2);
       <div class="kicker">질문</div>
       <h2>자주 묻는 것</h2>
     </div>
-    <details><summary>돈이 드나요?</summary><p>프로그램은 무료입니다. Gemini API·타입캐스트는 각자 계정의 사용량만큼 과금됩니다(Gemini는 무료 한도가 있습니다). 유튜브·쿠팡파트너스는 무료.</p></details>
+    <details><summary>돈이 드나요?</summary><p>프로그램은 1주일 무료 체험 뒤 월 10만 원이고, 당근 모임 회원은 월 5만 원입니다. 제미나이 API와 타입캐스트 요금은 각자 계정에서 따로 냅니다. 유튜브·쿠팡파트너스는 무료.</p></details>
     <details><summary>「유튜브 연결」에서 허용 화면이 안 떠요</summary><p><code>config</code> 폴더에 <code>youtube_client_secret.json</code>(본인이 만든 OAuth 앱 파일)이 있는지 먼저 보세요. 그리고 본인의 구글 클라우드 화면에서 내 계정을 <b>테스트 사용자</b>로 등록해야 합니다. 「확인되지 않은 앱」이 뜨면 → 고급 → (안전하지 않음)으로 이동.</p></details>
     <details><summary>일주일쯤 지나면 유튜브 연결이 끊깁니다</summary><p><b>프로그램의 제한이 아닙니다.</b> 구글 OAuth 앱을 「테스트(Testing)」 상태로 두면 구글이 발급한 로그인 권한을 <b>7일 뒤 만료</b>시킵니다(구글 공식 정책). 「+ 채널 추가 연결」을 다시 한 번 누르면 됩니다. 매주 다시 하기 싫으면 본인의 앱을 구글 심사에 올려 「게시(In production)」 상태로 바꿔야 합니다. 참고로 테스트 사용자는 최대 100명까지만 등록됩니다.</p></details>
     <details><summary>인스타그램·스레드에도 올라가나요?</summary><p><b>v2.0부터 선택 기능으로 들어왔습니다.</b> 설정 탭에 인스타·스레드 토큰과 R2 키를 넣으면, 유튜브에 올린 뒤 이어서 올립니다. 비워 두면 유튜브에만 올라갑니다. <b>실제 게시까지 확인했습니다(2026-09-10).</b> 준비물은 Meta 프로 계정·개발자 앱·R2 계정입니다 — 유튜브보다 손이 더 갑니다.</p></details>
