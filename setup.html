@@ -190,7 +190,7 @@ dd{margin:0;max-width:66ch}
       </div>
       <a class="btn dark" data-dl>설치 파일 내려받기</a>
       <button class="btn quiet" type="button" id="reset">체크 모두 지우기</button>
-      <p class="note">ffmpeg(약 90MB)와 영상용 파이썬 꾸러미는 처음 실행할 때 자동으로 설치됩니다.</p>
+      <p class="note">파이썬, ffmpeg, 영상용 꾸러미는 처음 실행할 때 자동으로 설치됩니다.</p>
     </aside>
     <div id="list"></div>
   </div>
@@ -198,14 +198,12 @@ dd{margin:0;max-width:66ch}
 
 <section id="install">
   <h2>설치 순서</h2>
-  <p>Python과 Google Chrome을 먼저 설치한 뒤 아래 순서를 따라 하세요.</p>
+  <p>Google Chrome을 먼저 설치한 뒤 아래 순서를 따라 하세요.</p>
   <ol class="steps">
     <li>zip 파일을 <code>C:\ytauto</code> 처럼 <b>한글과 공백이 없는 폴더</b>에 풉니다.</li>
-    <li><code>인스톨.bat</code> 를 더블클릭하고 설치 마법사를 따라 합니다.</li>
-    <li><code>초기설정_연결.bat</code> 로 유튜브 채널 연결과 스튜디오 로그인을 처음 한 번 합니다.</li>
+    <li><code>인스톨.bat</code>(맥: <code>인스톨.command</code>)을 더블클릭합니다. 필요한 것이 모두 자동으로 설치되고, 설치 마법사가 열리면 키와 로그인만 넣습니다.</li>
     <li>평소에는 <code>시작.bat</code> 를 더블클릭합니다. 검은 창을 닫으면 프로그램이 멈춥니다.</li>
   </ol>
-  <p>설치 마법사는 ChatGPT와 Google Flow 로그인을 안내하지 않습니다. 여행쇼핑쇼츠, K-Food 쇼츠, 신비한 건축사전을 쓰려면 각 화면이나 「각종설정화면」의 로그인 버튼을 눌러 주세요.</p>
 </section>
 
 <section id="matrix">
@@ -282,7 +280,7 @@ dd{margin:0;max-width:66ch}
   <h2>권장 시작 순서</h2>
   <p>처음 쓰는 분은 준비가 쉬운 메뉴부터 늘려 가세요.</p>
   <ol class="steps">
-    <li>Python과 Chrome을 설치하고 <code>시작.bat</code> 를 실행합니다.</li>
+    <li>Chrome을 설치하고 <code>인스톨.bat</code> 를 더블클릭합니다.</li>
     <li>YouTube Data API 키 하나로 떡상영상찾기를 써 보며 익숙해집니다.</li>
     <li>Gemini, 타입캐스트, 유튜브 연결을 마치고 커뮤니티쇼츠로 첫 업로드를 합니다.</li>
     <li>수익형 메뉴는 쿠팡 파트너스 승인 뒤에 추가합니다.</li>
@@ -310,7 +308,6 @@ dd{margin:0;max-width:66ch}
 
 <script>
 const ITEMS = {
-  python:{n:"Python 3.10 이상",d:"설치 첫 화면에서 「Add python.exe to PATH」를 꼭 체크하세요.",u:"https://www.python.org/downloads/"},
   chrome:{n:"Google Chrome",d:"썸네일 업로드, 사이트 로그인, 자동 조작에 사용합니다.",u:"https://www.google.com/chrome/"},
   gemini:{n:"Gemini API 키",s:"Gemini",d:"결제(카드) 연결이 필수입니다.",u:"https://aistudio.google.com/apikey"},
   typecast:{n:"타입캐스트 API 키",s:"타입캐스트",d:"웹 구독과 별개인 API 플랜의 키입니다.",u:"https://typecast.ai"},
@@ -377,13 +374,13 @@ function render() {
   const keys = Object.keys(ITEMS);
   const req = keys.filter(k => users(k, "req"));
   const opt = keys.filter(k => !req.includes(k) && users(k, "opt"));
-  const must = ["python", "chrome", ...req];
+  const must = ["chrome", ...req];
   const n = must.filter(k => done.has(k)).length;
 
   $("count").textContent = `필수 ${must.length}개 중 ${n}개 준비`;
   $("fill").style.width = `${n / must.length * 100}%`;
   $("list").innerHTML =
-    `<div class="group">모든 메뉴 공통</div>` + row("python") + row("chrome") +
+    `<div class="group">모든 메뉴 공통</div>` + row("chrome") +
     (sel.length
       ? `<div class="group">필수</div>` + req.map(k => row(k, users(k, "req"))).join("") +
         (opt.length ? `<div class="group">선택 (없어도 시작할 수 있습니다)</div>` + opt.map(k => row(k, users(k, "opt"))).join("") : "")
